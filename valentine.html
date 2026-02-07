@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ffe3ec;
+      --bg2:#ffd1e1;
+      --card:#ffffff;
+      --text:#1f1f1f;
+      --muted:#6b6b6b;
+      --yes:#ff3b6b;
+      --yesHover:#ff245a;
+      --no:#e9eef5;
+      --shadow: 0 20px 60px rgba(0,0,0,.18);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1000px 600px at 20% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(900px 650px at 80% 30%, var(--bg2), transparent 55%),
+                  linear-gradient(180deg, #fff 0%, #ffeaf1 100%);
+      padding: 28px;
+    }
+
+    .card{
+      width:min(720px, 92vw);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding: 34px 28px 26px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom: 14px;
+    }
+
+    .icon{
+      width:58px;
+      height:58px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, #ffe0ea, #fff);
+      border: 1px solid #ffe0ea;
+      font-size: 28px;
+    }
+
+    h1{
+      font-size: clamp(20px, 3.2vw, 30px);
+      margin:0;
+      line-height:1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .letter{
+      margin-top: 10px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #2b2b2b;
+    }
+
+    .muted{
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .actions-wrap{
+      margin-top: 22px;
+      position: relative;
+      height: 110px; /* gives room for the No button to run around */
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff7fa, #ffffff);
+      border: 1px solid #ffe0ea;
+      overflow:hidden;
+    }
+
+    .actions{
+      position:absolute;
+      inset: 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    button{
+      border:0;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn{
+      background: var(--yes);
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 59, 107, .25);
+      min-width: 140px;
+      font-size: 18px;
+    }
+    #yesBtn:hover{ background: var(--yesHover); transform: translateY(-1px); }
+
+    /* No button is absolutely positioned inside the wrap */
+    #noBtn{
+      position:absolute;
+      left: 70%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      background: var(--no);
+      color: #1f2a44;
+      border: 1px solid #d9e3f1;
+      min-width: 92px;
+      font-size: 15px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.08);
+    }
+
+    .result{
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f4fff7;
+      border: 1px solid #baf2c8;
+      display:none;
+    }
+
+    .result h2{
+      margin:0 0 6px 0;
+      font-size: 18px;
+    }
+
+    .confetti{
+      position:absolute;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.12;
+      background:
+        radial-gradient(circle at 10% 20%, #ff3b6b 0 6px, transparent 7px),
+        radial-gradient(circle at 30% 80%, #ffb703 0 6px, transparent 7px),
+        radial-gradient(circle at 70% 30%, #8ecae6 0 6px, transparent 7px),
+        radial-gradient(circle at 85% 70%, #8338ec 0 6px, transparent 7px);
+      filter: blur(.2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="confetti"></div>
+
+    <div class="top">
+      <div class="icon">💌</div>
+      <div>
+        <h1><span id="theirName">Maureen</span>, will you be my Valentine?</h1>
+        <div class="muted">Hope you like this!!!!!</div>
+      </div>
+    </div>
+
+    <div class="letter" id="letter">
+      <p>
+        I never want to be the reason you don’t get to live out your fantasies, no matter how i feel about it, 
+        if its important to you, it’s important to me. Even though I can’t be there physically, I will try my best to 
+        make it a special day for you! All you gotta do is say yesssssssss!!!!!!!!
+      </p>
+      <p>
+        You are a superstar!!!! Thank you for always putting your best foot forward in this relationship 
+        and allowing me the honour of getting to know you for who you really are!
+      </p>
+      <p>
+        So… what do you say?
+      </p>
+    </div>
+
+    <div class="actions-wrap" id="arena">
+      <div class="actions">
+        <button id="yesBtn" type="button">Yes 💖</button>
+        <button id="noBtn" type="button" aria-label="No">No</button>
+      </div>
+    </div>
+
+    <div class="result" id="result">
+      <h2>Yessss! 💖</h2>
+      <div id="resultText">Lowkey the only choice but highkey the right choice</div>
+    </div>
+
+  </div>
+
+  <script>
+
+    const arena = document.getElementById("arena");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+
+    // How “impossible” should No be?
+    const MIN_DISTANCE = 140; // px away from pointer
+    const EDGE_PADDING = 14;  // keep inside the arena
+    const JITTER = 12;        // slight randomness so it feels alive
+
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+    function placeNoAt(x, y){
+      const rect = arena.getBoundingClientRect();
+
+      // position relative to arena
+      let nx = x - rect.left;
+      let ny = y - rect.top;
+
+      const bw = noBtn.offsetWidth;
+      const bh = noBtn.offsetHeight;
+
+      // keep center inside bounds
+      const minX = EDGE_PADDING + bw / 2;
+      const maxX = rect.width - EDGE_PADDING - bw / 2;
+      const minY = EDGE_PADDING + bh / 2;
+      const maxY = rect.height - EDGE_PADDING - bh / 2;
+
+      nx = clamp(nx, minX, maxX);
+      ny = clamp(ny, minY, maxY);
+
+      noBtn.style.left = nx + "px";
+      noBtn.style.top = ny + "px";
+      noBtn.style.transform = "translate(-50%, -50%)";
+    }
+
+    function moveNoAwayFromPointer(clientX, clientY){
+      const rect = arena.getBoundingClientRect();
+
+      // current No position (center)
+      const noRect = noBtn.getBoundingClientRect();
+      const noCx = noRect.left + noRect.width / 2;
+      const noCy = noRect.top + noRect.height / 2;
+
+      const dx = noCx - clientX;
+      const dy = noCy - clientY;
+      const dist = Math.hypot(dx, dy);
+
+      // If pointer is close, push it away, else do nothing
+      if (dist > MIN_DISTANCE) return;
+
+      // Direction to move (away from pointer). If exactly on top, pick random.
+      let ux = dx / (dist || 1);
+      let uy = dy / (dist || 1);
+
+      if (dist === 0){
+        const a = Math.random() * Math.PI * 2;
+        ux = Math.cos(a);
+        uy = Math.sin(a);
+      }
+
+      // Target point in arena coordinates, pushed away from pointer
+      const push = (MIN_DISTANCE - dist) + 60;
+      let targetX = clientX + ux * push;
+      let targetY = clientY + uy * push;
+
+      // Add small jitter so it feels playful
+      targetX += (Math.random() * 2 - 1) * JITTER;
+      targetY += (Math.random() * 2 - 1) * JITTER;
+
+      // Convert client to arena-relative and place
+      const relX = targetX;
+      const relY = targetY;
+      placeNoAt(relX, relY);
+    }
+
+    // Start No somewhere nice
+    window.addEventListener("load", () => {
+      const rect = arena.getBoundingClientRect();
+      placeNoAt(rect.left + rect.width * 0.72, rect.top + rect.height * 0.55);
+    });
+
+    // Mouse and touch: keep No away
+    arena.addEventListener("pointermove", (e) => {
+      moveNoAwayFromPointer(e.clientX, e.clientY);
+    });
+
+    // Extra: if the user tries to hover directly on No, teleport it
+    noBtn.addEventListener("pointerenter", (e) => {
+      // fling to a random safe spot
+      const rect = arena.getBoundingClientRect();
+      const rx = rect.left + EDGE_PADDING + Math.random() * (rect.width - EDGE_PADDING * 2);
+      const ry = rect.top + EDGE_PADDING + Math.random() * (rect.height - EDGE_PADDING * 2);
+      placeNoAt(rx, ry);
+    });
+
+    // Keyboard users: if No gets focus, move it away too
+    noBtn.addEventListener("focus", () => {
+      const rect = arena.getBoundingClientRect();
+      const rx = rect.left + EDGE_PADDING + Math.random() * (rect.width - EDGE_PADDING * 2);
+      const ry = rect.top + EDGE_PADDING + Math.random() * (rect.height - EDGE_PADDING * 2);
+      placeNoAt(rx, ry);
+      yesBtn.focus();
+    });
+
+    // Yes result
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      yesBtn.textContent = "Yay! 💘";
+      // Optional: disable the arena so it feels “final”
+      arena.style.opacity = "0.95";
+    });
+
+    // Just in case: No click does nothing (it should be unreachable anyway)
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  </script>
+</body>
+</html>
